@@ -4,7 +4,7 @@ The trigger information is stored as a bit mask. Each bit corresponds to one tri
 
 | Bit | Value | Trigger | Condition |
 | --- | --- | --- | --- |
-| 4 | 16  | Beam | BH2 segments 3–9 contain at least one hit above threshold, and BAC has at least one hit with β < 1/1.115. |
+| 4 | 16  | Beam | BH2 segments 3–9 contain at least one hit above threshold. If BAC is hit, the particle must satisfy β < 1/1.115. No BAC hit is also accepted. |
 | 3 | 8 | KVC | KVC has at least one hit with β > 1/1.46. |
 | 2 | 4  | HTOF Multiplicity | At least two HTOF hits above threshold (excluding segments 0 and 5). |
 | 1 | 2  | HTOF Forward | At least one HTOF forward hit (segments 10–30) with Edep > 3 MeV. (Current variable name: `is_proton_forward_htof`, although no proton PID is required.) |
