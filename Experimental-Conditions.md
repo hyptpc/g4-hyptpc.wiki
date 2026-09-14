@@ -155,10 +155,7 @@ The parameter sets used by the current code are:
 | Outer: `layer >= 10` | 0.3871 | 0 | 0.0953 | 100 | 12.5 | 3.6502 | 1.0 | 0 | 0 | 1.0 |
 
 The supplied vertical parameters reduce to `sigma_y = 1.0 mm` in the current
-implementation. In particular, `q1 = 0`, `q2 = 0`, and `q3 = 1.0` mean that
-the second term in the vertical-resolution formula is exactly zero: **`q1`,
-`q2`, and `q3` currently have no effect on the E42 y-resolution.** They remain
-only as inactive parameters of the general formula. The transverse resolution
+implementation. The transverse resolution
 has both a drift-coordinate term and a track-angle term; this is why a single
 fixed spatial resolution is not an accurate description of `ResType: 1`.
 
