@@ -1,5 +1,3 @@
-# Trigger Flag
-
 `trig_flag` is an integer bit mask written to both `g4hyptpc` and
 `g4hyptpc_light`. Multiple satisfied conditions are represented by the sum
 of their bit values. The flag is evaluated for every event independently of
