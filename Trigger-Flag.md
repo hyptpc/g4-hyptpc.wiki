@@ -67,8 +67,16 @@ Set when any KVC hit is above the Cherenkov threshold, $\beta > 1/1.46$.
 HTOF segments are counted if their deposited energy is greater than
 `0.2 MeV/cm × HTOF thickness [cm]`. The segments in `TrigHtofMpOffSeg`
 (default: `0 5`) are ignored. Before counting, pairs `(1, 2)` and `(3, 4)`
-are each merged into one multiplicity channel. The default required
-multiplicity is `TrigHtofMulti = 2`.
+are each merged into one multiplicity channel. These pairs are the two HTOF
+channels physically split into left/right segments by the beam window: hits in
+both members of either pair count as one Mp channel, not two. No other
+adjacent-segment pair is merged. The default required multiplicity is
+`TrigHtofMulti = 2`.
+
+All HTOF segment numbers on this page (`TrigHtofMpOffSeg`, the merge pairs,
+and `TrigHtofFwdSeg`) are Geant4 `Mother(1)` copy numbers and are **0-origin**.
+They may therefore differ by one from a 1-origin detector segment label used
+elsewhere.
 
 ### HTOF Forward bit (bit 1)
 
@@ -88,8 +96,8 @@ the listed default.
 | `TrigHtofFwdEdep` | `3.0` MeV | Forward HTOF Edep threshold. |
 | `TrigHtofMulti` | `2` | Required HTOF multiplicity for bit 2. |
 | `TrigBh2Seg` | `3 4 5 6 7 8 9` | BH2 segments accepted for the Beam bit. |
-| `TrigHtofMpOffSeg` | `0 5` | HTOF segments excluded from bit-2 multiplicity. |
-| `TrigHtofFwdSeg` | `9 ... 29` | HTOF segments accepted for the Forward bit. |
+| `TrigHtofMpOffSeg` | `0 5` | 0-origin HTOF segments excluded from bit-2 multiplicity. |
+| `TrigHtofFwdSeg` | `9 ... 29` | 0-origin HTOF segments accepted for the Forward bit. |
 
 The fixed BH2/HTOF dE threshold is `0.2 MeV/cm`. It is not currently a
 configuration key.
