@@ -128,23 +128,27 @@ configured dead-channel mask.
 For a hit at position `(x, y, z)` and momentum `(px, py, pz)`, the code
 defines:
 
-```text
-dL       = y + 300
-padAngle = atan2(-x, z)
-trackAngle = padAngle - atan2(-px, pz)
-```
+$$
+\begin{aligned}
+dL &= y + 300, \\
+\mathrm{padAngle} &= \operatorname{atan2}(-x, z), \\
+\mathrm{trackAngle} &= \mathrm{padAngle} - \operatorname{atan2}(-p_x, p_z).
+\end{aligned}
+$$
 
 It first calculates a vertical resolution and a transverse resolution in the
 pad-normal direction:
 
-```text
-sigma_y = sqrt( q0^2 + q2^2 dL / (q3 exp(-q1 dL)) )
+$$
+\sigma_y = \sqrt{q_0^2 + \frac{q_2^2\,dL}{q_3\exp(-q_1 dL)}}
+$$
 
-sigma_t = 1.2 sqrt(
-            p0^2 + p2^2 dL / (p3 exp(-p1 dL))
-            + p4^2 tan(trackAngle)^2 / (12 p5)
-          )
-```
+$$
+\sigma_t = 1.2\sqrt{
+  p_0^2 + \frac{p_2^2\,dL}{p_3\exp(-p_1 dL)}
+  + \frac{p_4^2\tan^2(\mathrm{trackAngle})}{12p_5}
+}
+$$
 
 The parameter sets used by the current code are:
 
@@ -160,24 +164,27 @@ an accurate description of `ResType: 1`.
 
 The random displacement is generated as two independent Gaussian quantities:
 
-```text
-delta_y ~ Gaussian(0, sigma_y)
-delta_t ~ Gaussian(0, sigma_t)
-
-delta_x =  cos(atan2(x, z)) delta_t
-delta_z = -sin(atan2(x, z)) delta_t
-```
+$$
+\begin{aligned}
+\delta_y &\sim \mathcal{N}(0, \sigma_y), &
+\delta_t &\sim \mathcal{N}(0, \sigma_t), \\
+\delta_x &= \cos(\operatorname{atan2}(x,z))\,\delta_t, &
+\delta_z &= -\sin(\operatorname{atan2}(x,z))\,\delta_t.
+\end{aligned}
+$$
 
 Thus x and z are projections of the **same** transverse random displacement,
 not separately smeared coordinates. The resolution components saved in the
 ROOT tree are:
 
-```text
-resxtpc = |cos(padAngle)| sigma_t
-resytpc = sigma_y
-resztpc = |sin(padAngle)| sigma_t
-resoX   = sqrt(resxtpc^2 + resytpc^2 + resztpc^2)
-```
+$$
+\begin{aligned}
+\texttt{resxtpc} &= |\cos(\mathrm{padAngle})|\,\sigma_t, &
+\texttt{resytpc} &= \sigma_y, \\
+\texttt{resztpc} &= |\sin(\mathrm{padAngle})|\,\sigma_t, &
+\texttt{resoX} &= \sqrt{\texttt{resxtpc}^2 + \texttt{resytpc}^2 + \texttt{resztpc}^2}.
+\end{aligned}
+$$
 
 `xtpc`, `ytpc`, and `ztpc` contain the resulting smeared coordinates, while
 `x0tpc`, `y0tpc`, and `z0tpc` retain the original Geant4 hit coordinates.
