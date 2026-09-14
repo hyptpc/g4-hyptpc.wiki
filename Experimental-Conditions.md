@@ -1,5 +1,3 @@
-# Experimental conditions in the simulation
-
 The run configuration (`param/conf/*.conf`) controls both physical transport
 conditions and selected detector-response effects. This page separates effects
 that change Geant4 transport from effects applied only to saved analysis data.
