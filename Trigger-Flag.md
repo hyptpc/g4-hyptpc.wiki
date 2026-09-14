@@ -75,8 +75,6 @@ adjacent-segment pair is merged. The default required multiplicity is
 
 All HTOF segment numbers on this page (`TrigHtofMpOffSeg`, the merge pairs,
 and `TrigHtofFwdSeg`) are Geant4 `Mother(1)` copy numbers and are **0-origin**.
-They may therefore differ by one from a 1-origin detector segment label used
-elsewhere.
 
 ### HTOF Forward bit (bit 1)
 
