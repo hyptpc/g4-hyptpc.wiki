@@ -10,7 +10,7 @@ of their bit values. The flag is evaluated for every event independently of
 | Bit | Value | Name | Condition |
 | --- | ---: | --- | --- |
 | 4 | 16 | Beam | Beam condition is satisfied. |
-| 3 | 8 | KVC | At least one KVC hit has \(\beta > 1/1.46\). |
+| 3 | 8 | KVC | At least one KVC hit has $\beta > 1/1.46$. |
 | 2 | 4 | HTOF Mp | The HTOF multiplicity reaches `TrigHtofMulti`. |
 | 1 | 2 | HTOF Forward | A configured forward HTOF segment has Edep above `TrigHtofFwdEdep`. |
 | 0 | 1 | TPC | Every PDG species in the generator's TPC checklist passes the layer-multiplicity requirement. |
@@ -24,7 +24,7 @@ The beam condition requires all of the following:
 
 1. At least one unique BH2 segment in `TrigBh2Seg` has deposited energy of at
    least `0.2 MeV/cm × BH2 thickness [cm]`.
-2. The BAC veto passes: no BAC hit may have \(\beta > 1/1.115\).
+2. The BAC veto passes: no BAC hit may have $\beta > 1/1.115$.
 3. For a non-`Combine` run, the event must also contain at least one TGT hit.
    In `Combine` mode, the TGT-hit requirement is not part of this bit.
 
@@ -62,9 +62,7 @@ the implementation, but have identical hit-selection criteria.
 
 ### KVC bit (bit 3)
 
-Set when any KVC hit is above the Cherenkov threshold,
-\(\beta > 1/1.46\). It is an information bit; it is not a veto in
-`trig_flag`.
+Set when any KVC hit is above the Cherenkov threshold, $\beta > 1/1.46$. 
 
 ### HTOF Mp bit (bit 2)
 
