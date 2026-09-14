@@ -144,10 +144,7 @@ $$
 $$
 
 $$
-\sigma_t = 1.2\sqrt{
-  p_0^2 + \frac{p_2^2\,dL}{p_3\exp(-p_1 dL)}
-  + \frac{p_4^2\tan^2(\mathrm{trackAngle})}{12p_5}
-}
+\sigma_t = 1.2\sqrt{p_0^2 + \frac{p_2^2\,dL}{p_3\exp(-p_1 dL)}+ \frac{p_4^2\tan^2(\mathrm{trackAngle})}{12p_5}}
 $$
 
 The parameter sets used by the current code are:
