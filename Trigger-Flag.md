@@ -68,8 +68,8 @@ HTOF segments are counted if their deposited energy is greater than
 `0.2 MeV/cm × HTOF thickness [cm]`. The segments in `TrigHtofMpOffSeg`
 (default: `0 5`) are ignored. Before counting, pairs `(1, 2)` and `(3, 4)`
 are each merged into one multiplicity channel. These pairs are the two HTOF
-channels physically split into left/right segments by the beam window: hits in
-both members of either pair count as one Mp channel, not two. No other
+channels physically split into upper/lower segments by the beam window: hits
+in both members of either pair count as one Mp channel, not two. No other
 adjacent-segment pair is merged. The default required multiplicity is
 `TrigHtofMulti = 2`.
 
