@@ -1,5 +1,3 @@
-# Beam and Reaction Generation
-
 This page describes the E72 generator modes controlled by
 `FirstGenerator`, `SecondGenerator`, and `Combine`. The run always starts
 with `FirstGenerator`; `SecondGenerator` is used only when `Combine: 1`.
