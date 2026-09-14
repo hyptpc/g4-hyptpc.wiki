@@ -130,29 +130,3 @@ spreading, and pad-threshold selection.
 During TPC hit conversion, pads listed as dead by `TPCPadHelper::GetDeadCon()`
 are skipped. Thus the TPC output already includes the configured dead-channel
 mask; a hit on a masked pad is not merely flagged for later removal.
-
-## Example: typical E72 Combine conditions
-
-```text
-BEAM:           param/BEAM/beam_simul/beam_profile_run02270_-735.root
-DCGEO:          param/DCGEO/DCGeomParam_E72_0
-DSIZE:          param/DSIZE/DetSize_E72_0
-SHSFLDMAP:      param/FLDMAP/fieldmap/ShsFieldMap_E42_20190903_1T
-
-TargetMaterial: LH2
-TargetVP:       0
-ShsFieldMap:    1
-SHSFLDCALC:     1.0
-SHSFLDNMR:      -1.0
-EM:             1
-HADRON:         1
-DECAY:          1
-ResType:        1
-TPCPadOn:       1
-IncludeFTOF:    0
-KillStepInIron: 1
-```
-
-The example uses the E42 field map, E42-data-based TPC coordinate smearing,
-and the configured real beam profile. It is a reproducible starting point, not
-a universal setting for every run.
