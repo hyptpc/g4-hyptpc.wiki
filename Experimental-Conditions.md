@@ -131,8 +131,8 @@ defines:
 $$
 \begin{aligned}
 dL &= y + 300, \\
-\mathrm{padAngle} &= \operatorname{atan2}(-x, z), \\
-\mathrm{trackAngle} &= \mathrm{padAngle} - \operatorname{atan2}(-p_x, p_z).
+\mathrm{padAngle} &= \mathrm{atan2}(-x, z), \\
+\mathrm{trackAngle} &= \mathrm{padAngle} - \mathrm{atan2}(-p_x, p_z).
 \end{aligned}
 $$
 
@@ -168,8 +168,8 @@ $$
 \begin{aligned}
 \delta_y &\sim \mathcal{N}(0, \sigma_y), &
 \delta_t &\sim \mathcal{N}(0, \sigma_t), \\
-\delta_x &= \cos(\operatorname{atan2}(x,z))\,\delta_t, &
-\delta_z &= -\sin(\operatorname{atan2}(x,z))\,\delta_t.
+\delta_x &= \cos(\mathrm{atan2}(x,z))\,\delta_t, &
+\delta_z &= -\sin(\mathrm{atan2}(x,z))\,\delta_t.
 \end{aligned}
 $$
 
