@@ -117,6 +117,79 @@ vector. For `ResType: 0`, `resoX` stores the transverse smearing sigma.
 Truth-level detector hits and smeared TPC analysis coordinates coexist in the
 ROOT output, so analyses should select branches deliberately.
 
+### E42-data-based model in detail (`ResType: 1`)
+
+This model is implemented in `AnaManager::SetCounterDataExp()`. The E42
+resolution parameters are currently **hard-coded in the source code**; they
+are not read from a `.conf` file or a separate calibration file. The model is
+applied only after the dead-pad check, so it acts on TPC hits that survive the
+configured dead-channel mask.
+
+For a hit at position `(x, y, z)` and momentum `(px, py, pz)`, the code
+defines:
+
+```text
+dL       = y + 300
+padAngle = atan2(-x, z)
+trackAngle = padAngle - atan2(-px, pz)
+```
+
+It first calculates a vertical resolution and a transverse resolution in the
+pad-normal direction:
+
+```text
+sigma_y = sqrt( q0^2 + q2^2 dL / (q3 exp(-q1 dL)) )
+
+sigma_t = 1.2 sqrt(
+            p0^2 + p2^2 dL / (p3 exp(-p1 dL))
+            + p4^2 tan(trackAngle)^2 / (12 p5)
+          )
+```
+
+The parameter sets used by the current code are:
+
+| TPC layer | `p0` | `p1` | `p2` | `p3` | `p4` | `p5` | `q0` | `q1` | `q2` | `q3` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Inner: `layer < 10` | 0.7503 | 0 | 0.0953 | 100 | 9.0 | 1.6908 | 1.0 | 0 | 0 | 1.0 |
+| Outer: `layer >= 10` | 0.3871 | 0 | 0.0953 | 100 | 12.5 | 3.6502 | 1.0 | 0 | 0 | 1.0 |
+
+The supplied vertical parameters reduce to `sigma_y = 1.0 mm` in the current
+implementation. The transverse resolution has both a drift-coordinate term
+and a track-angle term; this is why a single fixed spatial resolution is not
+an accurate description of `ResType: 1`.
+
+The random displacement is generated as two independent Gaussian quantities:
+
+```text
+delta_y ~ Gaussian(0, sigma_y)
+delta_t ~ Gaussian(0, sigma_t)
+
+delta_x =  cos(atan2(x, z)) delta_t
+delta_z = -sin(atan2(x, z)) delta_t
+```
+
+Thus x and z are projections of the **same** transverse random displacement,
+not separately smeared coordinates. The resolution components saved in the
+ROOT tree are:
+
+```text
+resxtpc = |cos(padAngle)| sigma_t
+resytpc = sigma_y
+resztpc = |sin(padAngle)| sigma_t
+resoX   = sqrt(resxtpc^2 + resytpc^2 + resztpc^2)
+```
+
+`xtpc`, `ytpc`, and `ztpc` contain the resulting smeared coordinates, while
+`x0tpc`, `y0tpc`, and `z0tpc` retain the original Geant4 hit coordinates.
+
+### What `ResType: 1` does not smear
+
+The E42 position-resolution model does not alter Geant4 transport. It also
+does not apply a separate `ResType`-dependent smearing to the TPC hit momentum
+(`pxtpc`, `pytpc`, `pztpc`), time (`timetpc`), particle ID, track ID, or the
+energy-loss quantities written at this stage. Those values originate from the
+simulated hit; only the stored hit position is modified by this model.
+
 ## HypTPC pad response and dead channels
 
 With `TPCPadOn: 0`, the standard TPC sensitive detector is used. With
