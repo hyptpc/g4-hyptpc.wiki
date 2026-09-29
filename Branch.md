@@ -40,4 +40,18 @@ The following vectors have the same length as `ntrack`. Each element corresponds
 | `nvtx` | Number of vertices |
 | `vtx_type`, `vtx_motherpid` | Vertex type and mother particle PDG |
 | `vtx_x`, `vtx_y`, `vtx_z` | Vertex position |
+| `vtx_volume_id` | Generated target/frame vertex volume copy number; available when `TPCPadOn: 1` |
 | `vtx_trackid`, `vtx_trackpid` | Daughter track IDs and PDG codes connected to the vertex |
+## Target-reaction path branches
+
+Enabled by IncludeTargetFrame: 1.
+
+| Branch | Meaning |
+| --- | --- |
+| reaction_path_volume_id | Copy number per Geant4 step |
+| reaction_path_x/y/z_start | Global pre-step position [mm] |
+| reaction_path_x/y/z_end | Global post-step position [mm] |
+| reaction_path_length | Step length [mm] |
+| reaction_path_weight | Density x path length [g/cm2] |
+
+See Target Reaction.

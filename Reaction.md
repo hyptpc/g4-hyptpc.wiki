@@ -42,53 +42,13 @@ gate. The reaction is generated at the nominal target position. When
 
 ## Combine (`Combine: 1`)
 
-Combine consists of a beam event followed, only when accepted, by a separate
-reaction event. A reaction event can be generated and saved only after all of
-the following beam-side conditions pass.
+Combine saves a reaction event only after the preceding transported beam event
+passes the target/reaction handoff. The handoff conditions and vertex algorithm
+are documented in [Target Reaction](Target-Reaction).
 
-| Step | Requirement | If it fails |
-| --- | --- | --- |
-| 1. Target arrival | The beam event has at least one TGT hit. | No reaction is scheduled; no beam/reaction tree entry. |
-| 2. Beam identity | The **first** TGT hit has the expected PDG: K- (`-321`) for `Experiment: 72`, or anti-proton (`-2212`) for `Experiment: 104`. | No reaction is scheduled; no tree entry. |
-| 3. Target path | The accumulated path length of that beam particle in `TargetPV` (`effective_thickness`) is positive. | No reaction is scheduled; no tree entry. |
-| 4. Thickness acceptance | A random value in `[0, Target Y size + 5 mm]` must be no greater than `effective_thickness`. | No reaction is scheduled; no tree entry. |
-
-After these four conditions pass, the target-hit position and momentum are
-passed to `SecondGenerator`, and `Kinematics::RandomVertex` chooses the
-reaction vertex in the target. The reaction generator then applies its own
-mass-threshold condition.
-
-```text
-transported beam reaches TGT with expected particle
-  → effective-thickness acceptance
-      → generate reaction from retained target momentum
-          ├─ below mass threshold: no reaction entry
-          └─ above mass threshold: fill g4hyptpc reaction entry
-```
-
-Therefore, a K- that decays before reaching TGT, misses TGT, produces the
-wrong first TGT particle, or fails the thickness draw produces neither a
-reaction event nor a normal beam-tree entry. A reaction below mass threshold
-also produces no reaction entry.
-
-### Optional saved beam event
-
-`BeamEventSave: 1` changes only the output of a beam event that has already
-passed the four beam-side handoff conditions. It writes that beam event to
-`g4hyptpc` before the reaction event is generated. It does **not** require the
-following reaction to be above threshold.
-
-Consequently, when the handoff succeeds but the reaction is below threshold:
-
-| `BeamEventSave` | Output |
-| --- | --- |
-| `0` | No tree entry. |
-| `1` | The accepted beam event only; no reaction entry. |
-
-For an above-threshold reaction, `BeamEventSave: 1` yields two main-tree
-entries (beam then reaction), while `BeamEventSave: 0` yields only the
-reaction entry. The pair has the same `effective_evnum`; the counter is
-incremented after the reaction attempt, including an attempt below threshold.
+The reaction event is then subject to the normal mass-threshold condition.
+`BeamEventSave: 1` additionally writes the accepted beam event. Trigger flags
+describe the event; they do not veto an above-threshold main-tree entry.
 
 ## What does not veto the main save
 

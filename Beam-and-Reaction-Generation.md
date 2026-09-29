@@ -86,75 +86,16 @@ actual target interception. Use Combine when that correlation is required.
 
 ## Combine: transported beam followed by reaction
 
-Combine links a real transported beam track to one reaction event. It is not a
-single Geant4 event containing both the upstream beam and reaction daughters;
-they are consecutive Geant4 events, with state passed from the accepted beam
-event to the following reaction event.
+Combine alternates a transported beam event and a reaction event. Target
+handoff, path gate, vertex sampling, and IncludeTargetFrame behavior are
+documented in [Target Reaction](Target-Reaction).
 
-```text
-FirstGenerator:  7201 # transported beam
-SecondGenerator: 7202 # desired reaction
-Combine:         1
-BeamEventSave:   1   # optional: also write accepted beam events
-```
+    FirstGenerator beam event
+      -> target/reaction handoff
+      -> SecondGenerator reaction event
+      -> return to FirstGenerator
 
-The state transition is:
-
-```text
-beam event (FirstGenerator = 7201)
-  ├─ sample BEAM, generate and transport K-
-  ├─ require a TGT hit from the expected beam particle
-  ├─ retain its TGT position and momentum
-  ├─ accept its traversed target thickness probabilistically
-  └─ generate the next event with SecondGenerator
-          ↓
-reaction event (SecondGenerator)
-  ├─ do not resample BEAM
-  ├─ create a random reaction vertex along the accepted beam path in the target
-  ├─ use the retained TGT momentum for reaction kinematics
-  ├─ write the event only when above the reaction threshold
-  └─ return to FirstGenerator for the next beam event
-```
-
-### Beam-event handoff and vertex
-
-At the end of the beam event, Combine considers the first TGT hit. The hit is
-accepted only if its PDG matches the experiment:
-
-| `Experiment` | Accepted TGT particle |
-| ---: | --- |
-| 72 | K- (`PDG -321`) |
-| 104 | anti-proton (`PDG -2212`) |
-
-For an accepted hit, its position and momentum become the input beam state for
-the reaction generator. The beam path length accumulated in `TargetPV` is the
-effective thickness. A random thickness in `[0, Target Y size + 5 mm]` is
-drawn; it must be positive and no larger than the accumulated thickness. If it
-fails, no reaction event is scheduled and the next event is another beam
-event. If it passes, `Kinematics::RandomVertex` selects the reaction vertex
-from that accepted beam state and the target geometry.
-
-During the following reaction event `m_do_generate_beam` is false, so the
-beam profile is not sampled again. Each E72 reaction generator replaces its
-usual beam-profile momentum with the stored target-hit momentum.
-
-### Output behavior in Combine
-
-| Event type | Written to `g4hyptpc` | `generator` branch | `effective_evnum` |
-| --- | --- | ---: | --- |
-| Beam event accepted for handoff | Only if `BeamEventSave: 1` | `FirstGenerator` | Current value |
-| Reaction event | Only if above reaction threshold | `SecondGenerator` | Current value |
-| Failed beam handoff / failed thickness draw | No | — | Unchanged |
-
-After every reaction attempt, including one below threshold, Combine returns to
-the beam generator and increments `effective_evnum`. A saved beam event and
-its following reaction event therefore have the same `effective_evnum`.
-
-The Beam trigger bit in Combine is evaluated without requiring a TGT hit. The
-reaction trigger bits are evaluated on the subsequent reaction event and
-include the retained Beam bit. See [Trigger Flag](Trigger-Flag).
-
-Example configuration: `param/conf/e72_combine_example.conf`.
+Use BeamEventSave: 1 to also write the accepted beam event.
 
 ## Relevant configuration keys
 
